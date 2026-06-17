@@ -1,6 +1,6 @@
 export async function POST(request) {
   const body = await request.json();
-  const { plateNo, plateCodeId } = body;
+  const { plateNo, plateCodeId,plateCat='2',plateSrcCode='DXB' } = body;
 
   const response = await fetch(
     "https://www.dubaipolice.gov.ae/dpapp/finespayment/searchFines",
@@ -11,7 +11,7 @@ export async function POST(request) {
         Referer: "https://www.dubaipolice.gov.ae/app/services/fine-payment",
         Origin: "https://www.dubaipolice.gov.ae",
       },
-      body: JSON.stringify({ inquiryType: 2, plateNo, plateCodeId }),
+      body: JSON.stringify({ inquiryType: 3, plateNo, plateCodeId, plateCat, plateSrcCode }),
     }
   );
 
